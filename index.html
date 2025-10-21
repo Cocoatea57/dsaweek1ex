@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+         //Complete the 'countResponseTimeRegressions' function below.
+ 
+//   The function is expected to return an INTEGER.
+//  The function accepts INTEGER_ARRAY responseTimes as parameter.
+ 
+
+function countResponseTimeRegressions(responseTimes) {
+    // Write your code here
+    let count = 0;
+    let sum = responseTimes[0];
+    
+    for(let i = 1; i < responseTimes.length; i++){
+    const average = sum/i
+    if(responseTimes[i] > average) count++
+    sum += responseTimes[i]
+    
+    }
+    
+    return count
+    
+
+}
+console.log(countResponseTimeRegressions([100, 200, 300,500,400]))
+
+2. // Palindrome
+function isAlphabeticPalindrome(code) {
+    // Write your code here
+    code = code.toLowerCase().replace(/[^a-z]/g, '')
+    let revCode = code.split('').reverse().join('')
+    if(code === revCode) return true
+    return false
+
+}
+isAlphabeticPalindrome('fr2a1nk')
+    </script>
+</body>
+</html>
